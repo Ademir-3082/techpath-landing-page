@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head>
+<html lang="pt-BR">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>TechPath - Descubra seu caminho em tecnologia</title>
+
+  <meta
+    name="description"
+    content="Explore caminhos em tecnologia com o TechPath. Transforme suas decisões em sinais, hipóteses, experimentos e próximos passos reais."
+  >
+
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     :root {
       --bg: #0a0e1a;
       --bg2: #0f1628;
@@ -14,358 +27,1294 @@
       --accent3: #06d6a0;
       --text: #e8edf8;
       --muted: #8a94b0;
-      --border: rgba(79,142,247,0.15);
-      --card: rgba(255,255,255,0.04);
+      --border: rgba(79, 142, 247, 0.15);
+      --card: rgba(255, 255, 255, 0.04);
     }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; line-height: 1.6; overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
     .grid-bg {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
-      background-image: linear-gradient(rgba(79,142,247,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(79,142,247,0.04) 1px, transparent 1px);
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(79, 142, 247, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 142, 247, 0.04) 1px, transparent 1px);
       background-size: 48px 48px;
     }
+
     .glow-orb {
-      position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0;
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
     }
-    .glow-orb-1 { width: 500px; height: 500px; top: -100px; left: -100px; background: rgba(79,142,247,0.12); }
-    .glow-orb-2 { width: 400px; height: 400px; bottom: 10%; right: -80px; background: rgba(124,58,237,0.1); }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
-    .container-sm { max-width: 760px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    .glow-orb-1 {
+      width: 500px;
+      height: 500px;
+      top: -100px;
+      left: -100px;
+      background: rgba(79, 142, 247, 0.12);
+    }
 
-    nav { padding: 20px 0; border-bottom: 1px solid var(--border); position: relative; z-index: 10; }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
-    .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
-    .logo span { color: var(--accent); }
-    .logo-sub { font-size: 0.7rem; color: var(--muted); font-weight: 400; letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
-    .nav-badge { background: rgba(79,142,247,0.12); border: 1px solid var(--border); color: var(--accent); font-size: 0.75rem; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+    .glow-orb-2 {
+      width: 400px;
+      height: 400px;
+      bottom: 10%;
+      right: -80px;
+      background: rgba(124, 58, 237, 0.1);
+    }
 
-    .hero { padding: 100px 0 80px; text-align: center; }
-    .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(6,214,160,0.08); border: 1px solid rgba(6,214,160,0.2); color: var(--accent3); font-size: 0.78rem; font-weight: 600; padding: 6px 16px; border-radius: 20px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 32px; }
-    .dot-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent3); display: inline-block; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(0.8);} }
-    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 900; line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 24px; }
-    .hero h1 .hl { background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero-sub { font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); max-width: 600px; margin: 0 auto 48px; line-height: 1.7; }
-    .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%); color: #fff; font-size: 1.05rem; font-weight: 700; padding: 16px 36px; border-radius: 12px; border: none; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 8px 32px rgba(79,142,247,0.35); }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(79,142,247,0.5); }
-    .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--muted); font-size: 0.95rem; font-weight: 500; padding: 16px 24px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; transition: color 0.2s, border-color 0.2s; }
-    .btn-secondary:hover { color: var(--text); border-color: rgba(79,142,247,0.4); }
-    .hero-stats { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--border); }
-    .stat { text-align: center; }
-    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--accent); }
-    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
 
-    section { padding: 100px 0; position: relative; z-index: 1; }
-    .section-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-    .section-title { font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 800; letter-spacing: -0.8px; line-height: 1.2; margin-bottom: 16px; }
-    .section-desc { color: var(--muted); font-size: 1rem; max-width: 560px; line-height: 1.7; }
-    .text-center { text-align: center; }
-    .text-center .section-desc { margin: 0 auto; }
+    .container-sm {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
 
-    .divider { width: 100%; height: 1px; background: var(--border); position: relative; z-index: 1; }
+    nav {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 10;
+    }
 
-    .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
-    .product-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 40px 36px; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
-    .product-card:hover { border-color: rgba(79,142,247,0.4); transform: translateY(-4px); }
-    .product-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 20px 20px 0 0; }
-    .card-finder::before { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
-    .card-roadmap::before { background: linear-gradient(90deg, var(--accent2), var(--accent3)); }
-    .product-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 24px; }
-    .icon-finder { background: rgba(79,142,247,0.12); }
-    .icon-roadmap { background: rgba(124,58,237,0.12); }
-    .product-tag { display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px; border-radius: 6px; margin-bottom: 16px; }
-    .tag-finder { background: rgba(79,142,247,0.1); color: var(--accent); }
-    .tag-roadmap { background: rgba(124,58,237,0.1); color: #a78bfa; }
-    .product-card h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
-    .product-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 24px; }
-    .product-detail { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
-    .detail-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 7px; flex-shrink: 0; }
-    .card-roadmap .detail-dot { background: #a78bfa; }
-    .product-detail span { font-size: 0.88rem; color: var(--muted); }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-    .steps { margin-top: 64px; position: relative; }
-    .steps-line { position: absolute; left: 27px; top: 28px; bottom: 28px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--accent2), var(--accent3)); border-radius: 2px; }
-    .step { display: flex; gap: 32px; align-items: flex-start; margin-bottom: 48px; }
-    .step:last-child { margin-bottom: 0; }
-    .step-num { width: 56px; height: 56px; border-radius: 14px; background: var(--bg3); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 900; color: var(--accent); flex-shrink: 0; position: relative; z-index: 2; }
-    .step:nth-child(2) .step-num { color: #a78bfa; border-color: rgba(124,58,237,0.3); }
-    .step:nth-child(3) .step-num { color: var(--accent3); border-color: rgba(6,214,160,0.3); }
-    .step-content { padding-top: 8px; }
-    .step-content h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.3px; }
-    .step-content p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
-    .step-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 6px; margin-top: 10px; }
-    .badge-1 { background: rgba(79,142,247,0.1); color: var(--accent); }
-    .badge-2 { background: rgba(124,58,237,0.1); color: #a78bfa; }
-    .badge-3 { background: rgba(6,214,160,0.1); color: var(--accent3); }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
 
-    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
-    .benefit-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; transition: border-color 0.3s, transform 0.3s; }
-    .benefit-card:hover { border-color: rgba(79,142,247,0.3); transform: translateY(-3px); }
-    .benefit-icon { font-size: 2rem; margin-bottom: 20px; display: block; }
-    .benefit-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.2px; }
-    .benefit-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+    .logo span {
+      color: var(--accent);
+    }
 
-    .cta-section { padding: 100px 0; }
-    .cta-box { background: linear-gradient(135deg, rgba(79,142,247,0.08) 0%, rgba(124,58,237,0.08) 100%); border: 1px solid rgba(79,142,247,0.2); border-radius: 28px; padding: 72px 48px; text-align: center; position: relative; overflow: hidden; }
-    .cta-box::before { content: ''; position: absolute; top: -60px; right: -60px; width: 260px; height: 260px; border-radius: 50%; background: rgba(79,142,247,0.06); filter: blur(40px); pointer-events: none; }
-    .cta-box::after { content: ''; position: absolute; bottom: -60px; left: -60px; width: 260px; height: 260px; border-radius: 50%; background: rgba(124,58,237,0.06); filter: blur(40px); pointer-events: none; }
-    .cta-box h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; letter-spacing: -1px; margin-bottom: 16px; }
-    .cta-box p { color: var(--muted); font-size: 1.05rem; max-width: 500px; margin: 0 auto 40px; line-height: 1.7; }
-    .cta-note { color: var(--muted); font-size: 0.8rem; margin-top: 16px; }
+    .logo-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
 
-    footer { padding: 40px 0; border-top: 1px solid var(--border); position: relative; z-index: 1; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: gap; gap: 16px; }
-    .footer-logo { font-size: 1.1rem; font-weight: 800; }
-    .footer-logo span { color: var(--accent); }
-    footer p { color: var(--muted); font-size: 0.82rem; }
+    .nav-badge {
+      background: rgba(79, 142, 247, 0.12);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.75rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(6, 214, 160, 0.08);
+      border: 1px solid rgba(6, 214, 160, 0.2);
+      color: var(--accent3);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent3);
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .hl {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 32px rgba(79, 142, 247, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(79, 142, 247, 0.5);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible {
+      outline: 3px solid rgba(79, 142, 247, 0.55);
+      outline-offset: 4px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 16px 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      color: var(--text);
+      border-color: rgba(79, 142, 247, 0.4);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    section {
+      padding: 100px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .text-center .section-desc {
+      margin: 0 auto;
+    }
+
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .product-card:hover {
+      border-color: rgba(79, 142, 247, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .card-finder::before {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .card-roadmap::before {
+      background: linear-gradient(90deg, var(--accent2), var(--accent3));
+    }
+
+    .product-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+    }
+
+    .icon-finder {
+      background: rgba(79, 142, 247, 0.12);
+    }
+
+    .icon-roadmap {
+      background: rgba(124, 58, 237, 0.12);
+    }
+
+    .product-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag-finder {
+      background: rgba(79, 142, 247, 0.1);
+      color: var(--accent);
+    }
+
+    .tag-roadmap {
+      background: rgba(124, 58, 237, 0.1);
+      color: #a78bfa;
+    }
+
+    .product-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .product-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .product-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .detail-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .card-roadmap .detail-dot {
+      background: #a78bfa;
+    }
+
+    .product-detail span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .steps {
+      margin-top: 64px;
+      position: relative;
+    }
+
+    .steps-line {
+      position: absolute;
+      left: 27px;
+      top: 28px;
+      bottom: 28px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent2), var(--accent3));
+      border-radius: 2px;
+    }
+
+    .step {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      margin-bottom: 48px;
+    }
+
+    .step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--bg3);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--accent);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step:nth-child(3) .step-num {
+      color: #a78bfa;
+      border-color: rgba(124, 58, 237, 0.3);
+    }
+
+    .step:nth-child(4) .step-num {
+      color: var(--accent3);
+      border-color: rgba(6, 214, 160, 0.3);
+    }
+
+    .step-content {
+      padding-top: 8px;
+    }
+
+    .step-content h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .step-content p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    .badge-1 {
+      background: rgba(79, 142, 247, 0.1);
+      color: var(--accent);
+    }
+
+    .badge-2 {
+      background: rgba(124, 58, 237, 0.1);
+      color: #a78bfa;
+    }
+
+    .badge-3 {
+      background: rgba(6, 214, 160, 0.1);
+      color: var(--accent3);
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .benefit-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .benefit-card:hover {
+      border-color: rgba(79, 142, 247, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .benefit-icon {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .benefit-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.2px;
+    }
+
+    .benefit-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.7;
+    }
+
+    .cta-section {
+      padding: 100px 0;
+    }
+
+    .cta-box {
+      background: linear-gradient(
+        135deg,
+        rgba(79, 142, 247, 0.08) 0%,
+        rgba(124, 58, 237, 0.08) 100%
+      );
+      border: 1px solid rgba(79, 142, 247, 0.2);
+      border-radius: 28px;
+      padding: 72px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(79, 142, 247, 0.06);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.06);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-box > p,
+    .cta-box > a,
+    .cta-box > div {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    .cta-note {
+      color: var(--muted);
+      font-size: 0.8rem !important;
+      margin-top: 16px !important;
+      margin-bottom: 0 !important;
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .footer-logo span {
+      color: var(--accent);
+    }
+
+    footer p {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
 
     @media (max-width: 768px) {
-      .products-grid { grid-template-columns: 1fr; }
-      .benefits-grid { grid-template-columns: 1fr 1fr; }
-      .steps-line { display: none; }
-      .hero { padding: 72px 0 60px; }
-      section { padding: 72px 0; }
-      .cta-box { padding: 48px 24px; }
-      .footer-inner { flex-direction: column; text-align: center; }
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .how-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .steps {
+        margin-top: 32px;
+      }
+
+      .steps-line {
+        display: none;
+      }
+
+      .hero {
+        padding: 72px 0 60px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .cta-box {
+        padding: 48px 24px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
     }
+
     @media (max-width: 480px) {
-      .benefits-grid { grid-template-columns: 1fr; }
-      .hero-stats { gap: 24px; }
-      .step { gap: 20px; }
+      .container,
+      .container-sm {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .nav-inner {
+        align-items: flex-start;
+      }
+
+      .nav-badge {
+        font-size: 0.68rem;
+      }
+
+      .hero-tag {
+        font-size: 0.68rem;
+        letter-spacing: 0.7px;
+      }
+
+      .cta-group {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        gap: 24px;
+      }
+
+      .step {
+        gap: 20px;
+      }
+
+      .product-card {
+        padding: 32px 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<div class="grid-bg"></div>
-<div class="glow-orb glow-orb-1"></div>
-<div class="glow-orb glow-orb-2"></div>
+  <div class="grid-bg"></div>
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
 
-<nav>
-  <div class="container">
-    <div class="nav-inner">
-      <div>
-        <div class="logo">Tech<span>Path</span></div>
-        <div class="logo-sub">Seu mapa em tecnologia</div>
-      </div>
-      <div class="nav-badge">🧭 Explorar caminhos</div>
-    </div>
-  </div>
-</nav>
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <div>
+          <div class="logo">Tech<span>Path</span></div>
+          <div class="logo-sub">Seu mapa em tecnologia</div>
+        </div>
 
-<section class="hero" style="padding-top:100px;padding-bottom:80px;">
-  <div class="container-sm">
-    <div class="hero-tag">
-      <span class="dot-pulse"></span>
-      Orientacao baseada em exploração
-    </div>
-    <h1>Tecnologia tem muitos caminhos. <span class="hl">Descubra os seus.</span></h1>
-    <p class="hero-sub">O TechPath não aponta uma profissão ideal. Ele transforma suas decisões em sinais, hipóteses e experimentos práticos para que você explore a área de tecnologia com mais clareza e menos achismos.</p>
-    <div class="cta-group">
-      <a href="https://funilpro.com.br/Tj54Mo" class="btn-primary" id="startBtn">
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        Começar minha descoberta
-      </a>
-      <a href="#como-funciona" class="btn-secondary">
-        Ver como funciona
-        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-      </a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-num">12</div>
-        <div class="stat-label">Perguntas no Finder</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">3</div>
-        <div class="stat-label">Etapas simples</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">+</div>
-        <div class="stat-label">Próximos passos reais</div>
+        <div class="nav-badge">🧭 Explorar caminhos</div>
       </div>
     </div>
-  </div>
-</section>
+  </nav>
 
-<div class="divider"></div>
+  <main>
 
-<section>
-  <div class="container">
-    <div class="section-tag">Os produtos</div>
-    <div class="section-title">Duas ferramentas, <br>uma jornada de descoberta</div>
-    <p class="section-desc">O TechPath é composto por duas partes que trabalham juntas: o Finder, que explora, e o Roadmap, que organiza.</p>
-    <div class="products-grid">
-      <div class="product-card card-finder" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s, border-color 0.3s;">
-        <div class="product-icon icon-finder">🔍</div>
-        <div class="product-tag tag-finder">Passo 1</div>
-        <h3>TechPath Finder</h3>
-        <p>Responda 12 perguntas cuidadosamente elaboradas. Suas respostas são convertidas em sinais sobre como você pensa, age e se relaciona com problemas — gerando hipóteses de áreas que podem fazer sentido para você explorar.</p>
-        <div class="product-detail"><div class="detail-dot"></div><span>12 perguntas orientadas por decisões reais</span></div>
-        <div class="product-detail"><div class="detail-dot"></div><span>Respostas viram sinais e hipóteses de caminhos</span></div>
-        <div class="product-detail"><div class="detail-dot"></div><span>Sugere experimentos práticos para validar cada área</span></div>
-        <div class="product-detail"><div class="detail-dot"></div><span>Sem promessas de profissão ideal ou teste de personalidade</span></div>
+    <section class="hero">
+      <div class="container-sm">
+
+        <div class="hero-tag">
+          <span class="dot-pulse"></span>
+          Orientação baseada em exploração
+        </div>
+
+        <h1>
+          Tecnologia tem muitos caminhos.
+          <span class="hl">Descubra os seus.</span>
+        </h1>
+
+        <p class="hero-sub">
+          O TechPath não aponta uma profissão ideal. Ele transforma suas decisões
+          em sinais, hipóteses e experimentos práticos para que você explore a
+          área de tecnologia com mais clareza e menos achismos.
+        </p>
+
+        <div class="cta-group">
+
+          <a
+            href="https://funilpro.com.br/Tj54Mo"
+            class="btn-primary"
+            aria-label="Começar minha descoberta no TechPath Finder"
+          >
+            <svg
+              width="18"
+              height="18"
+              fill="none"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke="#fff"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+
+            Começar minha descoberta
+          </a>
+
+          <a href="#como-funciona" class="btn-secondary">
+            Ver como funciona
+
+            <svg
+              width="16"
+              height="16"
+              fill="none"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 5v14M5 12l7 7 7-7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+          <div class="stat">
+            <div class="stat-num">12</div>
+            <div class="stat-label">Perguntas no Finder</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Etapas simples</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-num">+</div>
+            <div class="stat-label">Próximos passos reais</div>
+          </div>
+
+        </div>
+
       </div>
-      <div class="product-card card-roadmap" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s, border-color 0.3s;">
-        <div class="product-icon icon-roadmap">🗺️</div>
-        <div class="product-tag tag-roadmap">Passo 2</div>
-        <h3>TechPath Roadmap</h3>
-        <p>Com os sinais e hipóteses do Finder em mãos, o Roadmap transforma essas possibilidades em próximos passos concretos. Organiza seu aprendizado de forma progressiva, sem sobrecarga e com foco no que importa agora.</p>
-        <div class="product-detail"><div class="detail-dot"></div><span>Organiza possibilidades em ações sequenciais</span></div>
-        <div class="product-detail"><div class="detail-dot"></div><span>Define próximos passos de curto e médio prazo</span></div>
-        <div class="product-detail"><div class="detail-dot"></div><span>Evita sobrecarga de informação e paralisia de escolha</span></div>
-        <div class="product-detail"><div class="detail-dot"></div><span>Acompanha a evolução da sua exploração</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<div class="divider"></div>
+    <div class="divider"></div>
 
-<section id="como-funciona">
-  <div class="container">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;">
-      <div>
-        <div class="section-tag">Como funciona</div>
-        <h2 class="section-title">Três etapas para mais clareza em tecnologia</h2>
-        <p class="section-desc">O processo é simples e direto. Não requer conhecimento prévio em tech. Só suas escolhas e um pouco de honestidade.</p>
+    <section>
+      <div class="container">
+
+        <div class="section-tag">Os produtos</div>
+
+        <h2 class="section-title">
+          Duas ferramentas,<br>
+          uma jornada de descoberta
+        </h2>
+
+        <p class="section-desc">
+          O TechPath é composto por duas partes que trabalham juntas:
+          o Finder, que explora, e o Roadmap, que organiza.
+        </p>
+
+        <div class="products-grid">
+
+          <article class="product-card card-finder">
+
+            <div class="product-icon icon-finder">🔍</div>
+            <div class="product-tag tag-finder">Passo 1</div>
+
+            <h3>TechPath Finder</h3>
+
+            <p>
+              Responda 12 perguntas cuidadosamente elaboradas. Suas respostas são
+              convertidas em sinais sobre como você pensa, age e se relaciona com
+              problemas — gerando hipóteses de áreas que podem fazer sentido para
+              você explorar.
+            </p>
+
+            <div class="product-detail">
+              <div class="detail-dot"></div>
+              <span>12 perguntas orientadas por decisões reais</span>
+            </div>
+
+            <div class="product-detail">
+              <div class="detail-dot"></div>
+              <span>Respostas viram sinais e hipóteses de caminhos</span>
+            </div>
+
+            <div class="product-detail">
+              <div class="detail-dot"></div>
+              <span>Sugere experimentos práticos para validar cada área</span>
+            </div>
+
+            <div class="product-detail">
+              <div class="detail-dot"></div>
+              <span>Sem promessas de profissão ideal ou teste de personalidade</span>
+            </div>
+
+          </article>
+
+          <article class="product-card card-roadmap">
+
+            <div class="product-icon icon-roadmap">🗺️</div>
+            <div class="product-tag tag-roadmap">Passo 2</div>
+
+            <h3>TechPath Roadmap</h3>
+
+            <p>
+              Com os sinais e hipóteses do Finder em mãos, o Roadmap transforma
+              essas possibilidades em próximos passos concretos. Organiza seu
+              aprendizado de forma progressiva, sem sobrecarga e com foco no que
+              importa agora.
+            </p>
+
+            <div class="product-detail">
+              <div class="detail-dot"></div>
+              <span>Organiza possibilidades em ações sequenciais</span>
+            </div>
+
+            <div class="product-detail">
+              <div class="detail-dot"></div>
+              <span>Define próximos passos de curto e médio prazo</span>
+            </div>
+
+            <div class="product-detail">
+              <div class="detail-dot"></div>
+              <span>Evita sobrecarga de informação e paralisia de escolha</span>
+            </div>
+
+            <div class="product-detail">
+              <div class="detail-dot"></div>
+              <span>Acompanha a evolução da sua exploração</span>
+            </div>
+
+          </article>
+
+        </div>
       </div>
-      <div class="steps">
-        <div class="steps-line"></div>
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-content">
-            <h3>Responda ao TechPath Finder</h3>
-            <p>Você responde 12 perguntas baseadas em situações e decisões do dia a dia. Não existe resposta certa. O que importa é o que você realmente escolheria fazer.</p>
-            <span class="step-badge badge-1">TechPath Finder</span>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="como-funciona">
+      <div class="container">
+
+        <div class="how-grid">
+
+          <div>
+            <div class="section-tag">Como funciona</div>
+
+            <h2 class="section-title">
+              Três etapas para mais clareza em tecnologia
+            </h2>
+
+            <p class="section-desc">
+              O processo é simples e direto. Não requer conhecimento prévio em
+              tech. Só suas escolhas e um pouco de honestidade.
+            </p>
+          </div>
+
+          <div class="steps">
+
+            <div class="steps-line"></div>
+
+            <div class="step">
+
+              <div class="step-num">1</div>
+
+              <div class="step-content">
+                <h3>Responda ao TechPath Finder</h3>
+
+                <p>
+                  Você responde 12 perguntas baseadas em situações e decisões do
+                  dia a dia. Não existe resposta certa. O que importa é o que você
+                  realmente escolheria fazer.
+                </p>
+
+                <span class="step-badge badge-1">
+                  TechPath Finder
+                </span>
+              </div>
+
+            </div>
+
+            <div class="step">
+
+              <div class="step-num">2</div>
+
+              <div class="step-content">
+                <h3>Descubra caminhos para explorar</h3>
+
+                <p>
+                  Suas respostas geram sinais sobre seu perfil de pensamento e
+                  ação. Com isso, você recebe hipóteses de áreas em tecnologia que
+                  valem a pena investigar — com experimentos práticos para cada uma.
+                </p>
+
+                <span class="step-badge badge-2">
+                  Hipóteses e experimentos
+                </span>
+              </div>
+
+            </div>
+
+            <div class="step">
+
+              <div class="step-num">3</div>
+
+              <div class="step-content">
+                <h3>Transforme em próximos passos reais</h3>
+
+                <p>
+                  O TechPath Roadmap organiza essas possibilidades em uma sequência
+                  de ações concretas. Você sai sabendo o que explorar primeiro,
+                  o que aprender e como avançar sem se perder.
+                </p>
+
+                <span class="step-badge badge-3">
+                  TechPath Roadmap
+                </span>
+              </div>
+
+            </div>
+
           </div>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-content">
-            <h3>Descubra caminhos para explorar</h3>
-            <p>Suas respostas geram sinais sobre seu perfil de pensamento e ação. Com isso, você recebe hipóteses de áreas em tecnologia que valem a pena investigar — com experimentos práticos para cada uma.</p>
-            <span class="step-badge badge-2">Hipóteses e experimentos</span>
-          </div>
+
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <div class="container">
+
+        <div class="text-center">
+
+          <div class="section-tag">Benefícios</div>
+
+          <h2 class="section-title">
+            Por que usar o TechPath?
+          </h2>
+
+          <p class="section-desc">
+            Para quem quer entrar ou se direcionar em tecnologia, mas sente que
+            falta clareza sobre por onde começar.
+          </p>
+
         </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-content">
-            <h3>Transforme em próximos passos reais</h3>
-            <p>O TechPath Roadmap organiza essas possibilidades em uma sequência de ações concretas. Você sai sabendo o que explorar primeiro, o que aprender e como avançar sem se perder.</p>
-            <span class="step-badge badge-3">TechPath Roadmap</span>
-          </div>
+
+        <div class="benefits-grid">
+
+          <article class="benefit-card">
+            <span class="benefit-icon">🧭</span>
+            <h3>Orientação sem achismo</h3>
+            <p>
+              Em vez de escolher uma área no escuro ou seguir tendências do
+              mercado às cegas, você parte das suas próprias decisões e
+              características para encontrar hipóteses mais alinhadas com quem você é.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon">🧪</span>
+            <h3>Exploração prática</h3>
+            <p>
+              Cada hipótese de caminho vem acompanhada de experimentos concretos.
+              Você não apenas descobre áreas possíveis — você recebe formas reais
+              de testá-las antes de qualquer compromisso de longo prazo.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon">📋</span>
+            <h3>Aprendizado organizado</h3>
+            <p>
+              O Roadmap elimina a paralisia de escolha. Em vez de uma lista
+              infinita de cursos e tecnologias, você tem uma sequência clara de
+              próximos passos, adaptada às suas hipóteses de caminho.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon">⚡</span>
+            <h3>Rapidez e objetividade</h3>
+            <p>
+              12 perguntas são suficientes para gerar sinais relevantes.
+              O processo foi desenhado para ser rápido, sem questionários
+              exaustivos ou análises que demoram semanas para chegar.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon">💡</span>
+            <h3>Sem pré-requisitos</h3>
+            <p>
+              Você não precisa saber nada de programação ou tecnologia para
+              começar. O TechPath Finder é projetado para pessoas que estão
+              justamente tentando entender em qual direção faz sentido ir.
+            </p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-icon">🎯</span>
+            <h3>Foco no que importa agora</h3>
+            <p>
+              Sem sobrecarga de informação. O Roadmap prioriza os próximos passos
+              de curto prazo, para que você avance de forma consistente e sem a
+              ansiedade de tentar aprender tudo ao mesmo tempo.
+            </p>
+          </article>
+
         </div>
       </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="cta-section" id="cta">
+      <div class="container">
+
+        <div class="cta-box">
+
+          <div class="section-tag" style="margin-bottom: 20px;">
+            Pronto para explorar?
+          </div>
+
+          <h2>
+            Comece a descobrir seus caminhos em tecnologia
+          </h2>
+
+          <p>
+            Responda ao TechPath Finder agora e transforme suas decisões em
+            hipóteses, experimentos e próximos passos reais. Sem promessas.
+            Só exploração com propósito.
+          </p>
+
+          <a
+            href="https://funilpro.com.br/Tj54Mo"
+            class="btn-primary"
+            style="font-size: 1.1rem; padding: 18px 44px;"
+            aria-label="Começar minha descoberta no TechPath Finder"
+          >
+            <svg
+              width="20"
+              height="20"
+              fill="none"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M5 12h14M13 6l6 6-6 6"
+                stroke="#fff"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+
+            Começar minha descoberta
+          </a>
+
+          <p class="cta-note">
+            🔒 Suas respostas são usadas apenas para gerar seus sinais e hipóteses de caminho.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+
+      <div class="footer-inner">
+
+        <div>
+          <div class="footer-logo">
+            Tech<span>Path</span>
+          </div>
+
+          <p style="margin-top: 4px;">
+            Explore caminhos em tecnologia com mais clareza.
+          </p>
+        </div>
+
+        <p>
+          Feito para quem quer entrar em tecnologia com intenção.
+        </p>
+
+      </div>
+
     </div>
-  </div>
-</section>
+  </footer>
 
-<div class="divider"></div>
+  <script>
+    const smoothScrollLinks = document.querySelectorAll(
+      'a[href="#como-funciona"]'
+    );
 
-<section>
-  <div class="container">
-    <div class="text-center">
-      <div class="section-tag">Benefícios</div>
-      <h2 class="section-title">Por que usar o TechPath?</h2>
-      <p class="section-desc">Para quem quer entrar ou se direcionar em tecnologia, mas sente que falta clareza sobre por onde começar.</p>
-    </div>
-    <div class="benefits-grid">
-      <div class="benefit-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s, border-color 0.3s;">
-        <span class="benefit-icon">🧭</span>
-        <h3>Orientação sem achismo</h3>
-        <p>Em vez de escolher uma área no escuro ou seguir tendências do mercado às cegas, você parte das suas próprias decisões e características para encontrar hipóteses mais alinhadas com quem você é.</p>
-      </div>
-      <div class="benefit-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s, border-color 0.3s;">
-        <span class="benefit-icon">🧪</span>
-        <h3>Exploração prática</h3>
-        <p>Cada hipótese de caminho vem acompanhada de experimentos concretos. Você não apenas descobre áreas possíveis — você recebe formas reais de testá-las antes de qualquer compromisso de longo prazo.</p>
-      </div>
-      <div class="benefit-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s, border-color 0.3s;">
-        <span class="benefit-icon">📋</span>
-        <h3>Aprendizado organizado</h3>
-        <p>O Roadmap elimina a paralisia de escolha. Em vez de uma lista infinita de cursos e tecnologias, você tem uma sequência clara de próximos passos, adaptada às suas hipóteses de caminho.</p>
-      </div>
-      <div class="benefit-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s, border-color 0.3s;">
-        <span class="benefit-icon">⚡</span>
-        <h3>Rapidez e objetividade</h3>
-        <p>12 perguntas são suficientes para gerar sinais relevantes. O processo foi desenhado para ser rápido, sem questionários exaustivos ou análises que demoram semanas para chegar.</p>
-      </div>
-      <div class="benefit-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s, border-color 0.3s;">
-        <span class="benefit-icon">💡</span>
-        <h3>Sem pré-requisitos</h3>
-        <p>Você não precisa saber nada de programação ou tecnologia para começar. O TechPath Finder é projetado para pessoas que estão justamente tentando entender em qual direção faz sentido ir.</p>
-      </div>
-      <div class="benefit-card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s, border-color 0.3s;">
-        <span class="benefit-icon">🎯</span>
-        <h3>Foco no que importa agora</h3>
-        <p>Sem sobrecarga de informação. O Roadmap prioriza os próximos passos de curto prazo, para que você avance de forma consistente e sem a ansiedade de tentar aprender tudo ao mesmo tempo.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    smoothScrollLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
 
-<div class="divider"></div>
+        const target = document.getElementById("como-funciona");
 
-<section class="cta-section" id="cta">
-  <div class="container">
-    <div class="cta-box">
-      <div class="section-tag" style="margin-bottom:20px;">Pronto para explorar?</div>
-      <h2>Comece a descobrir seus caminhos em tecnologia</h2>
-      <p>Responda ao TechPath Finder agora e transforme suas decisões em hipóteses, experimentos e próximos passos reais. Sem promessas. Só exploração com propósito.</p>
-      <a href="https://funilpro.com.br/Tj54Mo" class="btn-primary" id="startBtn" style="font-size:1.1rem;padding:18px 44px;">
-        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        Começar minha descoberta
-      </a>
-      <p class="cta-note">🔒 Suas respostas são usadas apenas para gerar seus sinais e hipóteses de caminho.</p>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-logo">Tech<span>Path</span></div>
-        <p style="margin-top:4px;">Explore caminhos em tecnologia com mais clareza.</p>
-      </div>
-      <p>Feito para quem quer entrar em tecnologia com intencao.</p>
-    </div>
-  </div>
-</footer>
-
-<script>
-  document.querySelectorAll('a[href="#como-funciona"]').forEach(function(el) {
-    el.addEventListener('click', function(e) {
-      e.preventDefault();
-      var target = document.getElementById('como-funciona');
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
-  var cards = document.querySelectorAll('.product-card, .benefit-card');
-  if ('IntersectionObserver' in window) {
-    var obs = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
+        if (target) {
+          target.scrollIntoView({
+            behavior: "smooth"
+          });
         }
       });
-    }, { threshold: 0.1 });
-    cards.forEach(function(card) {
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(20px)';
-      card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.3s';
-      obs.observe(card);
     });
-  }
-</script>
 
-</body></html>
+    const animatedCards = document.querySelectorAll(
+      ".product-card, .benefit-card"
+    );
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1
+        }
+      );
+
+      animatedCards.forEach(function (card) {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(20px)";
+        card.style.transition =
+          "opacity 0.5s ease, transform 0.5s ease, border-color 0.3s";
+
+        observer.observe(card);
+      });
+    }
+  </script>
+
+</body>
+</html>
